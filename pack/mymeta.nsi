@@ -3,7 +3,7 @@
 ;-----------------------------------------
 
 !include ".\common_functions.nsh"
-!define DNF4_URL "http://download.microsoft.com/download/9/5/A/95A9616B-7A37-4AF6-BC36-D6EA96C8DAAE/dotNetFx40_Full_x86_x64.exe"
+!define DNF4_URL "https://go.microsoft.com/fwlink/?LinkId=863896"
 
 !define OUT_PATH ".\installers"
 !system 'mkdir "${OUT_PATH}"'

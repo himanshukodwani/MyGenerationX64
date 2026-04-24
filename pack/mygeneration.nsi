@@ -5,7 +5,7 @@
 ;-----------------------------------------
 
 !include ".\common_functions.nsh"
-!define DNF4_URL "http://download.microsoft.com/download/9/5/A/95A9616B-7A37-4AF6-BC36-D6EA96C8DAAE/dotNetFx40_Full_x86_x64.exe"
+
 
 !define OUT_PATH ".\installers"
 !system 'mkdir "${OUT_PATH}"'
@@ -14,7 +14,7 @@
 ; Configuration
 ;--------------------------------------------------------
 SetCompressor lzma ; Set the compressions to lzma
-Name "MyGeneration 1.3" ; The name of the installer
+Name "MyGeneration x64 1.3" ; The name of the installer
 OutFile "${OUT_PATH}\mygeneration-installer.exe" ; The file to write
 Icon ".\icos\modern-install.ico"
 XPStyle on
@@ -22,23 +22,26 @@ ShowInstDetails show
 LicenseText "Liscence Agreement"
 LicenseData "..\LICENSE"
 
-; The default installation directory
-InstallDir $PROGRAMFILES\MyGeneration13
+; Request administrator privileges
+RequestExecutionLevel admin
+
+; The default installation directory - use LOCALAPPDATA for user-writable
+InstallDir $LOCALAPPDATA\MyGeneration13
 
 ; Registry key to check for directory (so if you install again, it will 
 ; overwrite the old one automatically)
-InstallDirRegKey HKLM SOFTWARE\MyGeneration13 "Install_Dir"
+InstallDirRegKey HKLM SOFTWARE\MyGeneration13x64 "Install_Dir"
 
 ; The text to prompt the user to enter a directory
-ComponentText "This will install MyGeneration Code Generation Tool 1.3 on your computer."
+ComponentText "This will install MyGeneration x64 Code Generation Tool 1.3 on your computer."
 
 ; The text to prompt belithe user to enter a directory
-DirText "Choose an install directory for MyGeneration 1.3."
+DirText "Choose an install directory for MyGeneration x64 1.3."
 
 ;--------------------------------------------------------
-; Download and install the .Net Framework 4
+; Download and install the .Net Framework 4.8
 ;--------------------------------------------------------
-Section /o "Install .NET Framework 4" net4_section_id
+Section /o "Install .NET Framework 4.8.8" net4_section_id
 
 	Call DotNet4Exists
 	Pop $1
@@ -49,12 +52,12 @@ Section /o "Install .NET Framework 4" net4_section_id
 	IfFileExists $2 FileExistsAlready FileMissing
 
 	FileMissing:
-		DetailPrint ".NET Framework 4 not installed... Downloading file."
+		DetailPrint ".NET Framework 4.8 not installed... Downloading file."
 		StrCpy $2 "$TEMP\$1"
 		NSISdl::download "${DNF4_URL}" $2
 
 	FileExistsAlready:
-		DetailPrint "Installing the .NET Framework 4."
+		DetailPrint "Installing the .NET Framework 4.8."
 		ExecWait '"$2" /quiet'
 
 		Call DotNet4Exists
@@ -62,12 +65,12 @@ Section /o "Install .NET Framework 4" net4_section_id
 		IntCmp $1 1 DotNet4Done DotNet4Failed
 
 	DotNet4Failed:
-		DetailPrint ".NET Framework 4 install failed; aborting installation"
-		MessageBox MB_OK ".NET Framework 4 install failed; aborting installation"
+		DetailPrint ".NET Framework 4.8 install failed; aborting installation"
+		MessageBox MB_OK ".NET Framework 4.8 install failed; aborting installation"
 		Abort
 
 	SkipDotNet4:
-		DetailPrint ".NET Framework 4 found; skipping installation"
+		DetailPrint ".NET Framework 4.8 found; skipping installation"
 
 	DotNet4Done:
 
@@ -176,7 +179,7 @@ Section "Install MyGeneration"
   File /oname=EffiProz.dll ..\src\lib\thirdparty\EffiProz.dll
   File /oname=CollapsibleSplitter.dll ..\src\mygeneration\MyGeneration\bin\Release\CollapsibleSplitter.dll
   File /oname=ScintillaNET.dll ..\src\lib\thirdparty\ScintillaNET.dll
-  File /oname=SciLexer.dll ..\src\lib\thirdparty\SciLexer.dll
+  File /oname=SciLexer.dll ..\src\mygeneration\MyGeneration\bin\Release\SciLexer_x64.dll
   File /oname=WeifenLuo.WinFormsUI.Docking.dll ..\src\lib\thirdparty\WeifenLuo.WinFormsUI.Docking.dll
 
   ; Plugins nonfatal means create installer even if the files do not exist
@@ -193,8 +196,8 @@ Section "Install MyGeneration"
  
   File /oname=Zeus.dll ..\src\mygeneration\Zeus\bin\Release\Zeus.dll
   File /oname=PluginInterfaces.dll ..\src\mygeneration\EngineInterface\bin\Release\PluginInterfaces.dll
-  File /oname=MyMeta.dll ..\src\mymeta\bin\Release\MyMeta.dll
-  File /oname=MyMeta.tlb ..\src\mymeta\bin\Release\MyMeta.tlb
+  File /nonfatal /oname=MyMeta.dll ..\src\mymeta\bin\Release\MyMeta.dll
+  File /nonfatal /oname=MyMeta.tlb ..\src\mymeta\bin\Release\MyMeta.tlb
   File /oname=MyGenUtility.dll ..\src\mygeneration\MyGenUtility\bin\Release\MyGenUtility.dll
   
   File /oname=MyMeta.chm ..\src\mymeta\MyMeta.chm
@@ -206,14 +209,13 @@ Section "Install MyGeneration"
   
   File /oname=UnregisterMyMeta12.reg .\registry\UnregisterMyMeta12.reg
   File /oname=UnregisterMyMeta13.reg .\registry\UnregisterMyMeta13.reg
-  File /oname=RegisterMyMeta.bat .\registry\RegisterMyMeta.cmd
 
   File /oname=MyGeneration.ico ..\src\mygeneration\MyGeneration\Icons\MainWindow.ico
   File /oname=ZeusProject.ico ..\src\mygeneration\MyGeneration\Icons\NewZeus.ico
   
   ; Install DnpUtils
-  File /oname=Dnp.Utils.chm ..\src\plugins\Dnp.Utils\Dnp.Utils.chm
-  File /oname=Dnp.Utils.dll ..\src\plugins\Dnp.Utils\bin\Release\Dnp.Utils.dll
+  File /nonfatal /oname=Dnp.Utils.chm ..\src\plugins\Dnp.Utils\Dnp.Utils.chm
+  File /nonfatal /oname=Dnp.Utils.dll ..\src\plugins\Dnp.Utils\bin\Release\Dnp.Utils.dll
   ExecWait `"$INSTDIR\ZeusCmd.exe" -aio "%ZEUSHOME%\Dnp.Utils.dll" "Dnp.Utils.Utils" "DnpUtils"`
   
   ; Create Folders
@@ -461,12 +463,12 @@ Section "Install MyGeneration"
   Delete Settings\ZeusScriptingEngines.zcfg
   Delete Settings\ZeusScriptingObjects.zcfg
 
-  ; Write the installation path into the registry
-  WriteRegStr HKLM SOFTWARE\MyGeneration13 "Install_Dir" "$INSTDIR"
+; Write the installation path into the registry
+WriteRegStr HKLM SOFTWARE\MyGeneration13x64 "Install_Dir" "$INSTDIR"
 
-  ; Write the uninstall keys for Windows
-  WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\MyGeneration13" "DisplayName" "MyGeneration 1.3 (remove only)"
-  WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\MyGeneration13" "UninstallString" '"$INSTDIR\uninstall.exe"'
+; Write the uninstall keys for Windows
+WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\MyGeneration13x64" "DisplayName" "MyGeneration x64 1.3 (remove only)"
+WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\MyGeneration13x64" "UninstallString" '"$INSTDIR\uninstall.exe"'
 
   WriteUninstaller "uninstall.exe"
 
@@ -571,12 +573,22 @@ Section "Reset MSDTC Log"
 SectionEnd
 
 ;--------------------------------------------------------
-; Register MyMeta Assembly
+; Register MyMeta COM (Required for database connections)
 ;--------------------------------------------------------
-Section "Register MyMeta Assembly"
+Section "Register MyMeta COM"
 
-    DetailPrint "Register the MyMeta DLL into the Global Assembly Cache"
-    ExecWait `"$WINDIR\Microsoft.NET\Framework\v2.0.50727\regasm.exe" "$INSTDIR\MyMeta.dll" /tlb:MyMeta.tlb`
+    DetailPrint "Registering MyMeta COM..."
+    
+    ; Use PowerShell with elevation that works
+    nsExec::ExecToLog 'powershell -NoProfile -Command "Start-Process cmd -ArgumentList ''/c'',''\"$WINDIR\Microsoft.NET\Framework64\v4.0.30319\regasm.exe\" \"$INSTDIR\MyMeta.dll\" /codebase'' -Verb RunAs -Wait"'
+    
+    DetailPrint "MyMeta registered."
+
+SectionEnd
+Section /o "Register MyMeta COM"
+
+    DetailPrint "Skipping automatic registration."
+    DetailPrint "Run RegisterMyMeta.bat manually if database connections fail."
 
 SectionEnd
 
@@ -622,8 +634,8 @@ Section "Uninstall"
 	ExecWait `"$WINDIR\Microsoft.NET\Framework\v2.0.50727\regasm.exe" /u "$INSTDIR\MyMeta.dll" /tlb:MyMeta.tlb`
   
   ; remove registry keys
-  DeleteRegKey HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\MyGeneration13"
-  DeleteRegKey HKLM SOFTWARE\MyGeneration13
+  DeleteRegKey HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\MyGeneration13x64"
+  DeleteRegKey HKLM SOFTWARE\MyGeneration13x64
   DeleteRegKey HKCR ".vbgen"
   DeleteRegKey HKCR ".jgen"
   DeleteRegKey HKCR ".zeus"
@@ -637,33 +649,13 @@ Section "Uninstall"
   Delete $INSTDIR\uninstall.exe
  
   ; remove shortcuts, if any
-  Delete "$SMPROGRAMS\MyGeneration 1.3\*.*"
+  Delete "$SMPROGRAMS\MyGeneration x64 1.3\*.*"
   
   ; remove directories used
-  RMDir "$SMPROGRAMS\MyGeneration 1.3"
+  RMDir "$SMPROGRAMS\MyGeneration x64 1.3"
   
-  ;RMDir /r "$INSTDIR"
-  Delete $INSTDIR\*.exe
-  Delete $INSTDIR\*.dll
-  
-  ; get rid of new config files, but back them up first.
-  Rename $INSTDIR\Settings\Languages.xml $INSTDIR\Settings\Languages.xml.downgrade.backup
-  Delete $INSTDIR\Settings\Languages.xml
-  
-  Rename $INSTDIR\Settings\DbTargets.xml $INSTDIR\Settings\DbTargets.xml.downgrade.backup
-  Delete $INSTDIR\Settings\DbTargets.xml
-  
-  Rename $INSTDIR\Settings\MyGeneration.xml $INSTDIR\Settings\MyGeneration.xml.downgrade.backup
-  Delete $INSTDIR\Settings\MyGeneration.xml
-  
-  Rename $INSTDIR\Settings\ZeusConfig.xml $INSTDIR\Settings\ZeusConfig.xml.downgrade.backup
-  Delete $INSTDIR\Settings\ZeusConfig.xml
-  
-  Rename $INSTDIR\Settings\DefaultSettings.xml $INSTDIR\Settings\DefaultSettings.xml.downgrade.backup
-  Delete $INSTDIR\Settings\DefaultSettings.xml
-  
-  Rename $INSTDIR\Settings\ScintillaNET.xml $INSTDIR\Settings\ScintillaNET.xml.downgrade.backup
-  Delete $INSTDIR\Settings\ScintillaNET.xml
+  ; delete all files and folders recursively
+  RMDir /r "$INSTDIR"
   
 SectionEnd
 

@@ -1,6 +1,8 @@
 !include "WordFunc.nsh"
 !include "LogicLib.nsh"
 
+!define DNF4_URL "https://go.microsoft.com/fwlink/?LinkId=863896"
+
 ;--------------------------------------------------------
 ; Detects Microsoft .Net Framework 4
 ;--------------------------------------------------------

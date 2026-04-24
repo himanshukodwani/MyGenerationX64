@@ -1,0 +1,40 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<DefaultSettings Version="1.3.2.0" FirstTime="false">
+  <Setting Name="DbDriver" value="ACCESS" />
+  <Setting Name="ConnectionString" value="Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\Projects\ManagerpNeo\Branches\Database\WorkingCopy\Managerp.accdb;User Id=;Password=" />
+  <Setting Name="Language" value="" />
+  <Setting Name="DbTarget" value="" />
+  <Setting Name="EnableLineNumbering" value="False" />
+  <Setting Name="EnableClipboard" value="True" />
+  <Setting Name="Tabs" value="4" />
+  <Setting Name="ScriptTimeout" value="-1" />
+  <Setting Name="CheckForNewBuild" value="False" />
+  <SavedSettings name="My Connection" driver="FIREBIRD" connstr="Database=C:\firebird\EMPLOYEE.GDB;User=SYSDBA;Password=MyGen;Dialect=3;Server=localhost&quot;;" dbtargetpath=".\Settings\DbTargets.xml" languagepath=".\Settings\Languages.xml" usermetapath=".\Settings\UserMetaData.xml" language="" dbtarget="" defaultdatabaseonly="True" />
+  <Setting Name="VersionRSSUrl" value="http://sourceforge.net/export/rss2_projfiles.php?group_id=198893" />
+  <Setting Name="TemplateBrowserExecAsync" value="True" />
+  <Setting Name="ShowDefaultDatabaseOnly" value="False" />
+  <Setting Name="ConsoleWriteGeneratedDetails" value="False" />
+  <Setting Name="DocStyleSettings" value="False" />
+  <Setting Name="FontFamily" value="" />
+  <Setting Name="LanguageMappingFile" value="C:\Projects\mygen_x64\src\mygeneration\MyGeneration\bin\Release\Settings\Languages.xml" />
+  <Setting Name="DbTargetMappingFile" value="C:\Projects\mygen_x64\src\mygeneration\MyGeneration\bin\Release\Settings\DbTargets.xml" />
+  <Setting Name="UserMetaDataFileName" value="C:\Projects\mygen_x64\src\mygeneration\MyGeneration\bin\Release\Settings\UserMetaData.xml" />
+  <Setting Name="CodePage" value="-1" />
+  <Setting Name="DefaultTemplateDirectory" value="C:\Projects\mygen_x64\src\mygeneration\MyGeneration\bin\Release\Templates\" />
+  <Setting Name="DefaultOutputDirectory" value="C:\Projects\mygen_x64\src\mygeneration\MyGeneration\bin\Release" />
+  <Setting Name="UseProxyServer" value="False" />
+  <Setting Name="ProxyServerUri" value="" />
+  <Setting Name="ProxyAuthUsername" value="" />
+  <Setting Name="ProxyAuthPassword" value="" />
+  <Setting Name="ProxyAuthDomain" value="" />
+  <Setting Name="WindowState" value="Maximized" />
+  <Setting Name="WindowPosTop" value="50" />
+  <Setting Name="WindowPosLeft" value="50" />
+  <Setting Name="WindowPosWidth" value="800" />
+  <Setting Name="WindowPosHeight" value="600" />
+  <Setting Name="CompactMemoryOnStartup" value="True" />
+  <Setting Name="DomainOverride" value="True" />
+  <Setting Name="ACCESS" value="Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\Projects\ManagerpNeo\Branches\Database\WorkingCopy\Managerp.accdb;User Id=;Password=" />
+  <SavedSettings name="ManagerpNeoWorkingCopy" driver="ACCESS" connstr="Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\Projects\ManagerpNeo\Branches\Database\WorkingCopy\Managerp.accdb;User Id=;Password=" dbtargetpath="C:\Projects\mygen_x64\src\mygeneration\MyGeneration\bin\Release\Settings\DbTargets.xml" languagepath="C:\Projects\mygen_x64\src\mygeneration\MyGeneration\bin\Release\Settings\Languages.xml" usermetapath="C:\Projects\mygen_x64\src\mygeneration\MyGeneration\bin\Release\Settings\UserMetaData.xml" language="" dbtarget="" defaultdatabaseonly="False" />
+  <RecentFile>C:\Projects\ManagerpNeo\ManagerpNeo.CodegenTemplates\Templates\RootTemplate.zeus</RecentFile>
+</DefaultSettings>
