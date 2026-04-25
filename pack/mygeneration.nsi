@@ -15,7 +15,7 @@
 ;--------------------------------------------------------
 SetCompressor lzma ; Set the compressions to lzma
 Name "MyGeneration x64 1.3" ; The name of the installer
-OutFile "${OUT_PATH}\mygeneration-installer.exe" ; The file to write
+OutFile "${OUT_PATH}\MyGeneration-x64-installer.exe" ; The file to write
 Icon ".\icos\modern-install.ico"
 XPStyle on
 ShowInstDetails show
@@ -159,46 +159,46 @@ Section "Install MyGeneration"
   IfFileExists "$INSTDIR\FirebirdSql.Data.Firebird.dll" 0 +2
     Delete "$INSTDIR\FirebirdSql.Data.Firebird.dll"
   
-  ; Get the latest DLLs and EXE
-  File /oname=ZeusCmd.exe ..\src\mygeneration\ZeusCmd\bin\Release\ZeusCmd.exe
-  File /oname=MyGeneration.exe ..\src\mygeneration\MyGeneration\bin\Release\MyGeneration.exe
-  File /oname=ZeusCmd.exe.config ..\src\mygeneration\ZeusCmd\bin\Release\ZeusCmd.exe.config
-  File /oname=MyGeneration.exe.config ..\src\mygeneration\MyGeneration\bin\Release\MyGeneration.exe.config
+  ; Get the latest DLLs and EXE from x64 release folder
+  File /oname=MyGeneration.exe ..\release\MyGeneration.exe
+  File /oname=MyGeneration.exe.config ..\release\MyGeneration.exe.config
+  File /oname=ZeusCmd.exe ..\release\ZeusCmd.exe
+  File /oname=ZeusCmd.exe.config ..\release\ZeusCmd.exe.config
 
-  File /oname=Interop.ADOX.dll ..\src\mygeneration\MyGeneration\bin\Release\Interop.ADOX.dll
-  File /oname=Interop.MSDASC.dll ..\src\mygeneration\MyGeneration\bin\Release\Interop.MSDASC.dll
-  File /oname=Interop.MSScriptControl.dll ..\src\mygeneration\MyGeneration\bin\Release\Interop.MSScriptControl.dll
-  File /oname=Interop.Scripting.dll ..\src\mygeneration\MyGeneration\bin\Release\Interop.Scripting.dll
+  File /oname=Interop.ADOX.dll ..\release\Interop.ADOX.dll
+  File /oname=Interop.MSDASC.dll ..\release\Interop.MSDASC.dll
+  File /oname=Interop.MSScriptControl.dll ..\release\Interop.MSScriptControl.dll
+  File /oname=Interop.Scripting.dll ..\release\Interop.Scripting.dll
 
-  File /oname=adodb.dll ..\src\lib\thirdparty\adodb.dll
-  File /oname=System.Data.SQLite.DLL ..\src\lib\thirdparty\System.Data.SQLite.DLL
-  File /oname=Npgsql.dll ..\src\lib\thirdparty\Npgsql.dll
-  File /oname=Mono.Security.dll ..\src\lib\thirdparty\Mono.Security.dll
-  File /oname=FirebirdSql.Data.FirebirdClient.dll ..\src\lib\thirdparty\FirebirdSql.Data.FirebirdClient.dll
-  File /oname=MySql.Data.dll ..\src\lib\thirdparty\MySql.Data.dll
-  File /oname=EffiProz.dll ..\src\lib\thirdparty\EffiProz.dll
-  File /oname=CollapsibleSplitter.dll ..\src\mygeneration\MyGeneration\bin\Release\CollapsibleSplitter.dll
-  File /oname=ScintillaNET.dll ..\src\lib\thirdparty\ScintillaNET.dll
-  File /oname=SciLexer.dll ..\src\mygeneration\MyGeneration\bin\Release\SciLexer_x64.dll
-  File /oname=WeifenLuo.WinFormsUI.Docking.dll ..\src\lib\thirdparty\WeifenLuo.WinFormsUI.Docking.dll
+  File /oname=adodb.dll ..\release\adodb.dll
+  File /oname=System.Data.SQLite.DLL ..\release\System.Data.SQLite.dll
+  File /oname=Npgsql.dll ..\release\Npgsql.dll
+  File /oname=Mono.Security.dll ..\release\Mono.Security.dll
+  File /oname=FirebirdSql.Data.FirebirdClient.dll ..\release\FirebirdSql.Data.FirebirdClient.dll
+  File /oname=MySql.Data.dll ..\release\MySql.Data.dll
+  File /oname=EffiProz.dll ..\release\EffiProz.dll
+  File /oname=CollapsibleSplitter.dll ..\release\CollapsibleSplitter.dll
+  File /oname=ScintillaNET.dll ..\release\ScintillaNET.dll
+  File /oname=SciLexer.dll ..\release\SciLexer.dll
+  File /oname=WeifenLuo.WinFormsUI.Docking.dll ..\release\WeifenLuo.WinFormsUI.Docking.dll
 
-  ; Plugins nonfatal means create installer even if the files do not exist
-  File /nonfatal /oname=MyMeta.Plugins.DelimitedText.dll ..\src\plugins\MyMetaTextFilePlugin\bin\Release\MyMeta.Plugins.DelimitedText.dll
-  File /nonfatal /oname=MyMeta.Plugins.SqlCe.dll ..\src\plugins\MyMetaSqlCePlugin\bin\Release\MyMeta.Plugins.SqlCe.dll
-  File /nonfatal /oname=MyMeta.Plugins.SybaseASE.dll ..\src\plugins\MyMetaSybaseASEPlugin\bin\Release\MyMeta.Plugins.SybaseASE.dll
-  File /nonfatal /oname=MyMeta.Plugins.SybaseASA.dll ..\src\plugins\MyMetaSybaseASAPlugin\bin\Release\MyMeta.Plugins.SybaseASA.dll
-  File /nonfatal /oname=MyMeta.Plugins.Ingres2006.dll ..\src\plugins\MyMetaIngres2006Plugin\bin\Release\MyMeta.Plugins.Ingres2006.dll
-  File /nonfatal /oname=MyMeta.Plugins.EffiProz.dll ..\src\plugins\MyMetaEffiProzPlugin\bin\Release\MyMeta.Plugins.EffiProz.dll
-  File /nonfatal /oname=MyGeneration.UI.Plugins.SqlTool.dll ..\src\plugins\MyGeneration.UI.Plugins.SqlTool\bin\Release\MyGeneration.UI.Plugins.SqlTool.dll
+; Get x64 built plugins
+  File /nonfatal /oname=MyMeta.Plugins.DelimitedText.dll ..\release\MyMeta.Plugins.DelimitedText.dll
+  File /nonfatal /oname=MyMeta.Plugins.SqlCe.dll ..\release\MyMeta.Plugins.SqlCe.dll
+  File /nonfatal /oname=MyMeta.Plugins.SybaseASE.dll ..\release\MyMeta.Plugins.SybaseASE.dll
+  File /nonfatal /oname=MyMeta.Plugins.SybaseASA.dll ..\release\MyMeta.Plugins.SybaseASA.dll
+  File /nonfatal /oname=MyMeta.Plugins.Ingres2006.dll ..\release\MyMeta.Plugins.Ingres2006.dll
+  File /nonfatal /oname=MyMeta.Plugins.EffiProz.dll ..\release\MyMeta.Plugins.EffiProz.dll
+  File /nonfatal /oname=MyGeneration.UI.Plugins.SqlTool.dll ..\release\MyGeneration.UI.Plugins.SqlTool.dll
   
   Delete $INSTDIR\WeifenLuo.WinFormsUI.dll
   Delete $INSTDIR\VistaDBHelper.dll
- 
-  File /oname=Zeus.dll ..\src\mygeneration\Zeus\bin\Release\Zeus.dll
-  File /oname=PluginInterfaces.dll ..\src\mygeneration\EngineInterface\bin\Release\PluginInterfaces.dll
-  File /nonfatal /oname=MyMeta.dll ..\src\mymeta\bin\Release\MyMeta.dll
-  File /nonfatal /oname=MyMeta.tlb ..\src\mymeta\bin\Release\MyMeta.tlb
-  File /oname=MyGenUtility.dll ..\src\mygeneration\MyGenUtility\bin\Release\MyGenUtility.dll
+  
+  File /oname=Zeus.dll ..\release\Zeus.dll
+  File /oname=PluginInterfaces.dll ..\release\PluginInterfaces.dll
+  File /nonfatal /oname=MyMeta.dll ..\release\MyMeta.dll
+  File /nonfatal /oname=MyMeta.tlb ..\release\MyMeta.tlb
+  File /oname=MyGenUtility.dll ..\release\MyGenUtility.dll
   
   File /oname=MyMeta.chm ..\src\mymeta\MyMeta.chm
   File /oname=dOOdads.chm ..\src\doodads\dOOdads.chm
